@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bubu ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Georgia,serif;
+    background:linear-gradient(135deg,#fff7fa,#ffe2ec,#fff8fb);
+    color:#754456;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+section{
+    padding:55px 18px;
+    max-width:850px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#c45d83;
+    font-size:2rem;
+    margin-bottom:18px;
+}
+
+h2{color:#bd6384;margin-bottom:15px}
+
+p{line-height:1.8;margin:12px 0}
+
+button{
+    background:#d9789c;
+    color:white;
+    border:none;
+    padding:13px 24px;
+    border-radius:25px;
+    margin:10px 5px;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 4px 12px #d9789c44;
+}
+
+button:hover{background:#bd5d83}
+
+input{
+    padding:13px;
+    border:1px solid #e8a9c0;
+    border-radius:20px;
+    text-align:center;
+    font-size:16px;
+    margin:10px;
+}
+
+.card{
+    background:#ffffffd9;
+    border:1px solid #f6cada;
+    border-radius:22px;
+    padding:25px;
+    margin:20px auto;
+    box-shadow:0 8px 25px #c76d8d18;
+}
+
+.hidden{display:none}
+#mainWebsite{display:none}
+
+#countdown{
+    font-size:1.3rem;
+    color:#bd6384;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.cake{font-size:100px;margin:15px}
+
+.candles{
+    font-size:19px;
+    line-height:2;
+    overflow-wrap:anywhere;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.photo{
+    background:white;
+    border-radius:15px;
+    padding:9px;
+    overflow:hidden;
+}
+
+.photo img{
+    width:100%;
+    height:190px;s
+    object-fit:cover;
+    border-radius:12px;
+    display:block;
+}
+
+.reasons{text-align:left;line-height:2}
+
+.secret{
+    background:#fff0f5;
+    padding:15px;
+    border-radius:15px;
+    margin:12px 0;
+}
+
+#letter{
+    text-align:left;
+    line-height:2;
+    font-size:17px;
+    padding:30px;
+}
+
+#letter p{margin:18px 0}
+
+.gift{
+    display:inline-block;
+    font-size:55px;
+    cursor:pointer;
+    margin:15px;
+    transition:.3s;
+}
+
+.gift:hover{transform:scale(1.2) rotate(8deg)}
+
+#fireworks{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:5;
+}
+
+.heart{
+    position:fixed;
+    bottom:-30px;
+    animation:floatUp 7s linear forwards;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.perfume-box{
+    background:linear-gradient(145deg,#fff0f5,#fbd1e0);
+    border-radius:25px;
+    padding:30px 15px;
+    border:1px solid #edb2c8;
+}
+
+.perfume-bottle{
+    font-size:105px;
+    display:inline-block;
+    animation:perfumeFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes perfumeFloat{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+.rose{
+    position:absolute;
+    font-size:24px;
+    animation:roseFall 5s linear infinite;
+}
+
+@keyframes roseFall{
+    from{transform:translateY(-80px) rotate(0deg);opacity:1}
+    to{transform:translateY(350px) rotate(360deg);opacity:0}
+}
+
+footer{padding:35px 15px;color:#bd6384}
+
+@media(max-width:500px){
+    h1{font-size:1.7rem}
+    .gallery{grid-template-columns:1fr}
+    .photo img{height:240px}
+    #letter{font-size:16px;padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- PASSWORD -->
+<section id="passwordScreen">
+    <div class="card">
+        <div style="font-size:60px">💌</div>
+        <h1>A Little Surprise For You</h1>
+        <p>Only my favourite person can unlock this little world. 💗</p>
+        <p>Enter the secret password, Bubu!</p>
+        <input type="password" id="password" placeholder="Enter password">
+        <br>
+        <button onclick="unlockWebsite()">Unlock My Surprise 💕</button>
+        <p id="passwordMessage"></p>
+    </div>
+</section>
+
+<div id="mainWebsite">
+
+<!-- WELCOME -->
+<section>
+    <div style="font-size:55px">🎀💗🎂</div>
+    <h1>Happy Birthday, My Bubu!</h1>
+    <h2>Welcome to your little world of love.</h2>
+    <p>This entire website is made with love, just for you.</p>
+    <p>Today is all about celebrating the person who makes my world special. ❤️</p>
+    <div id="countdown"></div>
+</section>
+
+<!-- CAKE -->
+<section>
+    <h1>Your Birthday Cake 🎂</h1>
+    <div class="card">
+        <p>Twenty candles for your twentieth birthday!</p>
+        <div class="candles" id="candles"></div>
+        <div class="cake">🎂</div>
+        <button onclick="blowCandles()">Blow Out Your Candles 🕯️</button>
+        <p id="candleMessage"></p>
+    </div>
+</section>
+
+<!-- 20 WISHES -->
+<section>
+    <h1>20 Wishes for My Bubu at 20 🎂</h1>
+    <p>Twenty little wishes for your beautiful new chapter. 💗</p>
+    <div class="card" style="text-align:left;line-height:2">
+        <p>1. May you always have a reason to smile. ❤️</p>
+        <p>2. May all your dreams come true.</p>
+        <p>3. May success follow you everywhere.</p>
+        <p>4. May you always stay healthy and happy.</p>
+        <p>5. May you travel to all your dream destinations. ✈️</p>
+        <p>6. May you achieve everything you work for.</p>
+        <p>7. May you never lose your beautiful smile.</p>
+        <p>8. May life surprise you in the best ways.</p>
+        <p>9. May you always be surrounded by genuine people.</p>
+        <p>10. May every difficult day make you stronger.</p>
+        <p>11. May you get everything your heart desires.</p>
+        <p>12. May you have endless reasons to celebrate.</p>
+        <p>13. May you keep discovering new adventures.</p>
+        <p>14. May your confidence grow every day.</p>
+        <p>15. May your hard work turn into success.</p>
+        <p>16. May you always feel appreciated.</p>
+        <p>17. May you create unforgettable memories.</p>
+        <p>18. May your future be brighter than you imagine.</p>
+        <p>19. May you never stop believing in yourself.</p>
+        <p>20. May you always know how deeply you are loved. 💗</p>
+    </div>
+</section>
+
+<!-- PERFUME SURPRISE -->
+<section>
+    <h1>A Perfume for My Favourite Person 🌹</h1>
+    <p>A little gift for the boy who always smells amazing. ❤️</p>
+
+    <div class="card perfume-box">
+        <div style="font-size:45px">🎀</div>
+        <h2>Your Special Birthday Gift</h2>
+        <p>Something special is waiting for you...</p>
+
+        <div id="perfumeGift" class="hidden">
+            <div class="perfume-bottle">🧴</div>
+            <h2>Made of Love by Disha 💗</h2>
+            <p style="font-size:18px;line-height:2">
+                If I could bottle a feeling, it would smell like you.
+                Every time you wear your favourite perfume, I hope
+                you remember that someone is thinking of you.
+                You will always be my favourite fragrance in a world
+                full of beautiful things. ❤️
+            </p>
+            <div style="font-size:35px">🌹🌸🌹</div>
+            <p><strong>Happy Birthday, My Bubu!</strong></p>
+        </div>
+
+        <button id="perfumeButton" onclick="revealPerfume()">
+            Unwrap Your Gift 🎁
+        </button>
+    </div>
+</section>
+
+<!-- MEMORIES -->
+<section>
+    <h1>Our Memories ❤️</h1>
+    <p>Every picture holds a little piece of our love. 💗</p>
+    <div class="card gallery">
+        <div class="photo">
+            <img src="photo1.jpg" alt="Our Memory 1">
+        </div>
+        <div class="photo">
+            <img src="photo2.jpg" alt="Our Memory 2">
+        </div>
+        <div class="photo">
+            <img src="photo3.jpg" alt="Our Memory 3">
+        </div>
+        <div class="photo">
+            <img src="photo4.jpg" alt="Our Memory 4">
+        </div>
+    </div>
+    <p>Four pictures, a million feelings. 🥹</p>
+</section>
+
+<!-- REASONS -->
+<section>
+    <h1>10 Reasons Why I Love You 💗</h1>
+    <div class="card">
+        <div class="reasons">
+            <p>1. Because your smile makes my day better.</p>
+            <p>2. Because you make ordinary moments special.</p>
+            <p>3. Because I love talking to you, even about nothing.</p>
+            <p>4. Because your hugs feel like home.</p>
+            <p>5. Because you know how to make me laugh.</p>
+            <p>6. Because every memory with you matters to me.</p>
+            <p>7. Because I love your cute little habits.</p>
+            <p>8. Because I can be myself around you.</p>
+            <p>9. Because even after little fights, you are still my favourite person.</p>
+            <p>10. Because you are simply YOU. ❤️</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECRET MESSAGES -->
+<section>
+    <h1>Little Secret Messages 💌</h1>
+    <p>Tap each envelope to open a little message from me.</p>
+    <div class="card">
+        <div class="secret">
+            <button onclick="showSecret(0)">Envelope 1 💌</button>
+            <p id="secret0" class="hidden">You are my favourite notification. I still smile whenever I see your name. ❤️</p>
+        </div>
+        <div class="secret">
+            <button onclick="showSecret(1)">Envelope 2 💌</button>
+            <p id="secret1" class="hidden">If I could relive one thing, I would choose all our beautiful memories again.</p>
+        </div>
+        <div class="secret">
+            <button onclick="showSecret(2)">Envelope 3 💌</button>
+            <p id="secret2" class="hidden">You will always have a special place in my heart, Bubu.</p>
+        </div>
+        <div class="secret">
+            <button onclick="showSecret(3)">Envelope 4 💌</button>
+            <p id="secret3" class="hidden">I hope life gives you every happiness you deserve. I will always cheer for you.</p>
+        </div>
+        <div class="secret">
+            <button onclick="showSecret(4)">Envelope 5 💌</button>
+            <p id="secret4" class="hidden">One thing I never want you to forget: you are loved so much. 💗</p>
+        </div>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section>
+    <h1>How Well Do You Know Us? 😘</h1>
+    <div class="card">
+        <h2>When is Disha's birthday?</h2>
+        <button onclick="checkQuiz(false)">25 December</button>
+        <button onclick="checkQuiz(true)">16 October</button>
+        <button onclick="checkQuiz(false)">8 January</button>
+        <p id="quizResult"></p>
+    </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section>
+    <h1>A Letter From My Heart 💌</h1>
+    <div class="card" id="letter">
+        <h2 style="text-align:center">To My Dearest Bubu ❤️</h2>
+
+        <p>First of all, HAPPY BIRTHDAY, my love! 🥹❤️</p>
+
+        <p>I wish I could put into words how much you mean to me, but honestly, sometimes words are just not enough. Today is your special day, and I want you to know how grateful I am to have you in my life. You are not just my boyfriend; you are someone who has become such an important part of my everyday life, my thoughts, my happiness and my memories.</p>
+
+        <p>When I think about us, I think about all the moments we have shared. We have made so many memories together. Some have made me laugh until my cheeks hurt, some have made me emotional, and some are so special that I wish I could pause time and live them again.</p>
+
+        <p>I love our silly conversations, our jokes, our teasing, our random talks and even those moments when we have absolutely nothing to say but still want to stay connected. I love the little things about you, the things you probably don't even notice. Your smile, your expressions, your way of talking and all those tiny habits that make you different from everyone else.</p>
+
+        <p>I know we are not perfect. We have our little fights, misunderstandings and difficult moments too. But every relationship has its own journey, and I hope we keep learning, understanding and growing together. I don't expect every day to be perfect. I just wish that we keep choosing kindness, patience, honesty and love, even on the difficult days.</p>
+
+        <p>On your birthday, I wish you endless happiness, success, good health and all the beautiful things you dream about. I hope you achieve everything you work hard for. I hope you always believe in yourself, even when things get difficult. Never stop smiling, never stop dreaming and never forget how special you are.</p>
+
+        <p>I wish I could give you the whole world today, but for now, I am giving you this little website filled with my love, our memories and a thousand feelings that I cannot always explain out loud.</p>
+
+        <p>Thank you for being a part of my life. Thank you for all the memories, the laughter and the moments that have made our story ours. I hope we make many more memories, celebrate many more birthdays and have countless reasons to smile together.</p>
+
+        <p>And if you ever wonder how much I love you, just remember that you are my Bubu, my favourite person and someone I will always hold close to my heart.</p>
+
+        <p style="text-align:center;color:#c45d83">
+            <strong>I LOVE YOU MORE THAN WORDS CAN EXPLAIN. ❤️</strong>
+        </p>
+
+        <p style="text-align:right">
+            Forever your girl,<br>
+            Your Disha 💗
+        </p>
+    </div>
+</section>
+
+<!-- FORTUNE COOKIE -->
+<section>
+    <h1>Your Little Fortune Cookie 🥠</h1>
+    <div class="card">
+        <div style="font-size:65px">🥠</div>
+        <p>Click to discover your birthday fortune!</p>
+        <button onclick="fortune()">Open Your Fortune</button>
+        <h2 id="fortuneMessage"></h2>
+    </div>
+</section>
+
+<!-- MYSTERY GIFTS -->
+<section>
+    <h1>Three Mystery Gifts 🎁</h1>
+    <p>Choose a gift. Each one has a little surprise!</p>
+    <div class="card">
+        <span class="gift" onclick="openGift(0)">🎁</span>
+        <span class="gift" onclick="openGift(1)">🎁</span>
+        <span class="gift" onclick="openGift(2)">🎁</span>
+        <h2 id="giftMessage"></h2>
+    </div>
+</section>
+
+<!-- WISH -->
+<section>
+    <h1>Make a Birthday Wish ⭐</h1>
+    <div class="card">
+        <div style="font-size:75px">⭐</div>
+        <p>Close your eyes, make a wish and tap the star.</p>
+        <button onclick="makeWish()">I Made My Wish ✨</button>
+        <h2 id="wishMessage"></h2>
+    </div>
+</section>
+
+<!-- MUSIC -->
+<section>
+    <h1>A Little Melody For You 🎶</h1>
+    <div class="card">
+        <p>A tiny tune made just for your birthday.</p>
+        <button onclick="playMusic()">Play Our Little Melody 🎵</button>
+        <button onclick="stopMusic()">Stop Music</button>
+        <p id="musicMessage"></p>
+    </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section>
+    <div class="card">
+        <div style="font-size:65px">💗🎂💗</div>
+        <h1>One Last Thing, Bubu...</h1>
+        <p>Out of all the people in this world, I am so happy that our paths crossed.</p>
+        <button onclick="finalSurprise()">Open Your Final Surprise 💝</button>
+        <h2 id="finalMessage"></h2>
+    </div>
+</section>
+
+<footer>
+    Made with endless love by Disha for Bubu 💗<br>
+    A little website, a lot of love. Forever and always.
+</footer>
+
+</div>
+
+<script>
+// PASSWORD
+function unlockWebsite(){
+    const entered=document.getElementById("password").value;
+
+    if(entered.toLowerCase()==="bubu"){
+        document.getElementById("passwordScreen").style.display="none";
+        document.getElementById("mainWebsite").style.display="block";
+        startHearts();
+        updateCountdown();
+    }else{
+        document.getElementById("passwordMessage").innerText=
+        "Oops! Wrong password. Try again, Bubu! 💗";
+    }
+}
+
+// COUNTDOWN
+function updateCountdown(){
+    const now=new Date();
+    let birthday=new Date(now.getFullYear(),11,25);
+
+    if(now>birthday){
+        birthday=new Date(now.getFullYear()+1,11,25);
+    }
+
+    function tick(){
+        const distance=birthday-new Date();
+
+        if(distance<=0){
+            document.getElementById("countdown").innerText=
+            "HAPPY BIRTHDAY, BUBU! 🎂❤️";
+            return;
+        }
+
+        const days=Math.floor(distance/(1000*60*60*24));
+        const hours=Math.floor((distance/(1000*60*60))%24);
+        const minutes=Math.floor((distance/(1000*60))%60);
+        const seconds=Math.floor((distance/1000)%60);
+
+        document.getElementById("countdown").innerText=
+        days+" days "+hours+" hours "+
+        minutes+" minutes "+seconds+" seconds to go! 💗";
+    }
+
+    tick();
+    setInterval(tick,1000);
+}
+
+// CANDLES
+document.getElementById("candles").innerText="🕯️ ".repeat(20);
+
+function blowCandles(){
+    document.getElementById("candles").innerText="💨 ".repeat(20);
+    document.getElementById("candleMessage").innerText=
+    "Your wishes are on their way to coming true! Happy 20th Birthday! 🎉";
+    fireworks();
+}
+
+// PERFUME REVEAL
+function revealPerfume(){
+    document.getElementById("perfumeGift").classList.remove("hidden");
+    document.getElementById("perfumeButton").style.display="none";
+    rosePetals();
+    fireworks();
+}
+
+function rosePetals(){
+    const box=document.querySelector(".perfume-box");
+
+    for(let i=0;i<18;i++){
+        const rose=document.createElement("span");
+        rose.className="rose";
+        rose.innerText=["🌹","🌸","💗"][i%3];
+        rose.style.left=Math.random()*90+"%";
+        rose.style.top="0px";
+        rose.style.animationDelay=Math.random()*3+"s";
+        box.appendChild(rose);
+        setTimeout(()=>rose.remove(),5500);
+    }
+}
+
+// SECRET MESSAGES
+function showSecret(number){
+    document.getElementById("secret"+number).classList.toggle("hidden");
+}
+
+// QUIZ
+function checkQuiz(correct){
+    document.getElementById("quizResult").innerText=correct
+    ?"Correct! You remember my special day! 🥹❤️"
+    :"Wrong answer, Bubu! Think again. 😜";
+}
+
+// FORTUNE COOKIE
+const fortunes=[
+"A year full of happiness and success is waiting for you. 💗",
+"Your dreams are closer than you think. Keep going! ✨",
+"You are going to make beautiful memories this year. ❤️",
+"Good things are coming your way, birthday boy! 🎂",
+"Someone loves you more than you can imagine. 💌"
+];
+
+function fortune(){
+    const random=Math.floor(Math.random()*fortunes.length);
+    document.getElementById("fortuneMessage").innerText=fortunes[random];
+}
+
+// MYSTERY GIFTS
+const gifts=[
+"Your first gift: A million hugs from me! 🤗❤️",
+"Your second gift: Unlimited kisses, redeemable anytime! 💋",
+"Your third gift: One lifetime supply of my love! 💗"
+];
+
+function openGift(number){
+    document.getElementById("giftMessage").innerText=gifts[number];
+}
+
+// WISH
+function makeWish(){
+    document.getElementById("wishMessage").innerText=
+    "May every little wish in your heart come true. ✨❤️";
+    fireworks();
+}
+
+// FLOATING HEARTS
+let heartsStarted=false;
+
+function startHearts(){
+    if(heartsStarted)return;
+    heartsStarted=true;
+
+    setInterval(function(){
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerText=["💗","💕","💖","❤️","🌸"][
+            Math.floor(Math.random()*5)
+        ];
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(15+Math.random()*20)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),7000);
+    },700);
+}
+
+// MELODY
+let audioContext;
+let musicTimer;
+
+function playMusic(){
+    stopMusic();
+
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    audioContext=new AudioContextClass();
+
+    const notes=[
+        392,392,440,392,523,494,
+        392,392,440,392,587,523,
+        392,392,784,659,523,494,440,
+        698,698,659,523,587,523
+    ];
+
+    let index=0;
+
+    function playNote(){
+        if(!audioContext||index>=notes.length){
+            stopMusic();
+            return;
+        }
+
+        const oscillator=audioContext.createOscillator();
+        const gain=audioContext.createGain();
+
+        oscillator.type="sine";
+        oscillator.frequency.value=notes[index];
+        gain.gain.setValueAtTime(0.12,audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,audioContext.currentTime+0.35
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime+0.35);
+
+        index++;
+        musicTimer=setTimeout(playNote,400);
+    }
+
+    document.getElementById("musicMessage").innerText=
+    "A little melody, just for you. 💗";
+
+    playNote();
+}
+
+function stopMusic(){
+    if(musicTimer)clearTimeout(musicTimer);
+
+    if(audioContext){
+        audioContext.close();
+        audioContext=null;
+    }
+
+    document.getElementById("musicMessage").innerText="Music stopped.";
+}
+
+// FINAL SURPRISE
+function finalSurprise(){
+    document.getElementById("finalMessage").innerHTML=
+    "Surprise! You are my favourite person, my Bubu. "+
+    "Happy 20th Birthday! I love you endlessly. 💗🥹🎂";
+    fireworks();
+}
+
+// FIREWORKS
+function fireworks(){
+    const canvas=document.getElementById("fireworks");
+    const ctx=canvas.getContext("2d");
+
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+
+    const particles=[];
+
+    for(let i=0;i<150;i++){
+        particles.push({
+            x:canvas.width/2,
+            y:canvas.height/2,
+            angle:Math.random()*Math.PI*2,
+            speed:Math.random()*6+2,
+            radius:Math.random()*3+1,
+            life:100,
+            color:["#ff8eb5","#ffd166","#ffffff","#d98ab0"][
+                Math.floor(Math.random()*4)
+            ]
+        });
+    }
+
+    function animate(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        particles.forEach(function(p){
+            p.x+=Math.cos(p.angle)*p.speed;
+            p.y+=Math.sin(p.angle)*p.speed;
+            p.life--;
+
+            ctx.globalAlpha=Math.max(p.life/100,0);
+            ctx.fillStyle=p.color;
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+            ctx.fill();
+        });
+
+        ctx.globalAlpha=1;
+
+        if(particles.some(p=>p.life>0)){
+            requestAnimationFrame(animate);
+        }else{
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+        }
+    }
+
+    animate();
+}
+
+window.addEventListener("resize",function(){
+    const canvas=document.getElementById("fireworks");
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
